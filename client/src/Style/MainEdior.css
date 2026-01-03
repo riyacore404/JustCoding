@@ -83,6 +83,24 @@
   color: white;
 }
 
+/* ---------------- Placeholder Colors (Fix theme toggle bug) ---------------- */
+
+:root.light input::placeholder,
+:root.light textarea::placeholder {
+  color: rgba(0, 0, 0, 0.45);
+}
+
+:root.dark input::placeholder,
+:root.dark textarea::placeholder {
+  color: rgba(255, 255, 255, 0.45);
+}
+
+/* Prevent delayed repaint on theme switch */
+input::placeholder,
+textarea::placeholder {
+  transition: none !important;
+}
+
 /* ---------------- Core Layout ---------------- */
 
 .main-editor {
@@ -114,13 +132,28 @@
 
 /* ---------------- Header ---------------- */
 
-.main-editor .header {
+.inner-container .header {
   display: flex;
   justify-content: space-between;
   align-items: center;
   border-bottom: 2px solid var(--elegant-orange);
   padding-bottom: 1.25rem;
   margin-bottom: 0.5rem;
+  flex-direction: row;
+}
+
+.header-actions {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+.main-editor .theme-toggle,
+.main-editor .logout-btn {
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .main-editor .logo {
